@@ -27,12 +27,57 @@
         min-height: 100vh;
         margin: 0;
         overflow-x: hidden;
+        isolation: isolate;
         background:
           radial-gradient(circle at 8% 30%, #ffe0a9 0 12px, transparent 13px),
           radial-gradient(circle at 94% 28%, #cdebdc 0 18px, transparent 19px),
           radial-gradient(circle at 10% 85%, #e2d3f8 0 10px, transparent 11px),
           radial-gradient(circle at 92% 87%, #ffded8 0 14px, transparent 15px),
           #fff9eb;
+      }
+
+      .bubble-layer {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .bubble {
+        position: absolute;
+        bottom: -90px;
+        left: var(--bubble-x);
+        width: var(--bubble-size);
+        aspect-ratio: 1;
+        border: 1px solid rgb(255 255 255 / 78%);
+        border-radius: 50%;
+        background:
+          radial-gradient(ellipse at 32% 24%, rgb(255 255 255 / 98%) 0 3%, rgb(255 255 255 / 65%) 5%, transparent 17%),
+          radial-gradient(ellipse at 68% 76%, rgb(255 255 255 / 45%), transparent 36%),
+          linear-gradient(145deg, rgb(255 255 255 / 48%), rgb(102 190 235 / 13%) 55%, rgb(50 183 166 / 22%));
+        box-shadow: inset -3px -4px 8px rgb(73 148 179 / 14%), inset 2px 2px 5px rgb(255 255 255 / 70%);
+        opacity: .7;
+        animation: bubble-rise var(--bubble-duration) linear var(--bubble-delay) infinite;
+      }
+
+      .bubble::after {
+        position: absolute;
+        top: 17%;
+        left: 22%;
+        width: 20%;
+        height: 11%;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 90%);
+        content: "";
+        filter: blur(1px);
+        transform: rotate(-35deg);
+      }
+
+      @keyframes bubble-rise {
+        0% { transform: translate3d(0, 0, 0) scale(.82); }
+        50% { transform: translate3d(18px, -55vh, 0) scale(1); }
+        100% { transform: translate3d(-12px, -115vh, 0) scale(1.08); }
       }
 
       button { font: inherit; }
@@ -279,11 +324,20 @@
 
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        .bubble { animation: none; }
       }
     </style>
   </head>
   <body>
     <div class="top-line" aria-hidden="true"></div>
+    <div class="bubble-layer" aria-hidden="true">
+      <span class="bubble" style="--bubble-x: 8%; --bubble-size: 34px; --bubble-duration: 19s; --bubble-delay: -12s"></span>
+      <span class="bubble" style="--bubble-x: 23%; --bubble-size: 19px; --bubble-duration: 24s; --bubble-delay: -4s"></span>
+      <span class="bubble" style="--bubble-x: 43%; --bubble-size: 27px; --bubble-duration: 21s; --bubble-delay: -17s"></span>
+      <span class="bubble" style="--bubble-x: 66%; --bubble-size: 16px; --bubble-duration: 18s; --bubble-delay: -8s"></span>
+      <span class="bubble" style="--bubble-x: 82%; --bubble-size: 38px; --bubble-duration: 26s; --bubble-delay: -20s"></span>
+      <span class="bubble" style="--bubble-x: 94%; --bubble-size: 23px; --bubble-duration: 22s; --bubble-delay: -2s"></span>
+    </div>
     <canvas id="confetti" aria-hidden="true"></canvas>
     <main class="app">
       <section id="home-screen" class="screen" aria-labelledby="home-title">
